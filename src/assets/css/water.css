@@ -1,0 +1,105 @@
+.water-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.25rem;
+}
+
+.boat-card {
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid var(--sx-border);
+  margin-bottom: 0.75rem;
+}
+
+.boat-card:hover,
+.boat-card.active {
+  border-color: var(--sx-secondary);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.15);
+}
+
+.boat-card.active {
+  background: rgba(0, 212, 255, 0.05);
+}
+
+.marine-sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.marine-sensor-item {
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--sx-border);
+  text-align: center;
+}
+
+.marine-sensor-item.critical {
+  border-color: var(--sx-danger);
+  background: rgba(255, 51, 102, 0.08);
+}
+
+.marine-sensor-value {
+  font-family: var(--sx-font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--sx-secondary);
+}
+
+.marine-sensor-label {
+  font-size: 0.7rem;
+  color: var(--sx-text-muted);
+  text-transform: uppercase;
+}
+
+.coast-camera {
+  aspect-ratio: 16/9;
+  background: linear-gradient(180deg, #0a2840 0%, #0d2137 40%, #061520 100%);
+  border-radius: var(--sx-radius);
+  border: 1px solid var(--sx-border);
+  overflow: hidden;
+  position: relative;
+}
+
+.wave-animation {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, rgba(0, 212, 255, 0.15));
+  animation: wave-move 4s ease-in-out infinite;
+}
+
+@keyframes wave-move {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.marine-mission-card {
+  padding: 1rem;
+  border-left: 3px solid var(--sx-secondary);
+}
+
+.fuel-indicator {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.fuel-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sx-secondary), var(--sx-primary));
+  border-radius: 3px;
+}
+
+.horizon-line {
+  position: absolute;
+  top: 40%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(0, 212, 255, 0.3);
+}
